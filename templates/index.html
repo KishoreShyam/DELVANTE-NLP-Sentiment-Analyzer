@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Sentiment Analyzer - DELVANTE</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Background glow elements -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-main">DELVANTE</span>
+                    <span class="logo-sub">NLP Sentiment Analyzer</span>
+                </div>
+            </div>
+            <div class="header-status">
+                <span class="status-indicator online"></span>
+                <span>Model Active</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Input Section -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-pen-fancy icon-accent"></i> Analyze Review Sentiment</h2>
+                    <p>Enter a text review or tweet below to classify its sentiment (Positive, Negative, or Neutral).</p>
+                </div>
+                
+                <div class="input-wrapper">
+                    <textarea id="review-input" placeholder="Type or paste your review here... (e.g., 'The speaker was incredible and made some great arguments.')" maxlength="1000"></textarea>
+                    <div class="char-count"><span id="chars-used">0</span> / 1000</div>
+                </div>
+
+                <div class="action-row">
+                    <button id="clear-btn" class="btn btn-secondary"><i class="fa-solid fa-eraser"></i> Clear</button>
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <span id="btn-text">Analyze Sentiment</span>
+                        <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+                        <span id="loader" class="loader hidden"></span>
+                    </button>
+                </div>
+
+                <!-- Examples Section -->
+                <div class="examples-section">
+                    <h3>Quick Examples:</h3>
+                    <div class="examples-grid">
+                        <button class="example-chip positive" data-text="That debate was an absolute masterclass! Brilliant arguments and clear vision.">
+                            <i class="fa-solid fa-face-smile"></i> Positive Example
+                        </button>
+                        <button class="example-chip negative" data-text="Worst performance ever. Disorganized, disrespectful, and completely missed the point.">
+                            <i class="fa-solid fa-face-frown"></i> Negative Example
+                        </button>
+                        <button class="example-chip neutral" data-text="The candidate answered some questions ok, but didn't present anything particularly new.">
+                            <i class="fa-solid fa-face-meh"></i> Neutral Example
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Results Section -->
+            <section class="card result-card" id="result-card">
+                <div class="result-placeholder" id="result-placeholder">
+                    <div class="placeholder-icon-container">
+                        <i class="fa-solid fa-chart-simple placeholder-icon"></i>
+                    </div>
+                    <h3>Waiting for Analysis</h3>
+                    <p>Enter text on the left and click "Analyze Sentiment" to view classification breakdown, confidence scores, and predictions.</p>
+                </div>
+
+                <div class="result-content hidden" id="result-content">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-square-poll-vertical icon-accent"></i> Classification Result</h2>
+                    </div>
+
+                    <!-- Sentiment Badge & Emoji -->
+                    <div class="sentiment-outcome">
+                        <div class="emoji-container" id="sentiment-emoji-box">
+                            <i class="fa-solid fa-face-meh" id="sentiment-emoji"></i>
+                        </div>
+                        <div class="outcome-text">
+                            <span class="outcome-label">PREDICTED SENTIMENT</span>
+                            <h1 id="predicted-sentiment">Neutral</h1>
+                        </div>
+                    </div>
+
+                    <!-- Cleaned text display -->
+                    <div class="cleaned-text-box">
+                        <span class="cleaned-title">Cleaned NLP Input:</span>
+                        <p id="cleaned-text-preview"></p>
+                    </div>
+
+                    <!-- Probability Bars -->
+                    <div class="probability-section">
+                        <h3>Confidence Breakdown</h3>
+                        
+                        <div class="prob-bar-container">
+                            <div class="prob-header">
+                                <span class="prob-name"><i class="fa-solid fa-face-smile text-positive"></i> Positive</span>
+                                <span class="prob-val" id="val-positive">0%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-fill positive-fill" id="bar-positive" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="prob-bar-container">
+                            <div class="prob-header">
+                                <span class="prob-name"><i class="fa-solid fa-face-meh text-neutral"></i> Neutral</span>
+                                <span class="prob-val" id="val-neutral">0%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-fill neutral-fill" id="bar-neutral" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="prob-bar-container">
+                            <div class="prob-header">
+                                <span class="prob-name"><i class="fa-solid fa-face-frown text-negative"></i> Negative</span>
+                                <span class="prob-val" id="val-negative">0%</span>
+                            </div>
+                            <div class="prob-track">
+                                <div class="prob-fill negative-fill" id="bar-negative" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Model Details / Insights -->
+        <section class="card insights-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-circle-info icon-accent"></i> Model Insights & Performance</h2>
+                <p>This model is a Term Frequency-Inverse Document Frequency (TF-IDF) representation coupled with a hyperparameter-optimized Logistic Regression classifier, trained on GOP Debate tweets.</p>
+            </div>
+
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="performance-stats"><i class="fa-solid fa-table-list"></i> Classification Report</button>
+                <button class="tab-btn" data-tab="confusion-matrix"><i class="fa-solid fa-border-all"></i> Confusion Matrix</button>
+                <button class="tab-btn" data-tab="roc-curves"><i class="fa-solid fa-chart-line"></i> ROC Curves</button>
+            </div>
+
+            <div class="tab-content active" id="performance-stats">
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Model Accuracy</span>
+                        <h2 id="metric-accuracy">--%</h2>
+                        <span class="metric-trend">On test dataset split</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Negative F1-Score</span>
+                        <h2 id="metric-f1-neg">--</h2>
+                        <span class="metric-trend text-negative">8,493 samples</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Neutral F1-Score</span>
+                        <h2 id="metric-f1-neu">--</h2>
+                        <span class="metric-trend text-neutral">3,142 samples</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Positive F1-Score</span>
+                        <h2 id="metric-f1-pos">--</h2>
+                        <span class="metric-trend text-positive">2,236 samples</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Class Name</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                                <th>Support</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Loading model performance metrics...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-content" id="confusion-matrix">
+                <div class="plot-container">
+                    <div class="plot-description">
+                        <h3>Confusion Matrix Plot</h3>
+                        <p>This plot shows how the predicted labels compare to the true labels on the test dataset. Diagonal cells represent correct classifications, while off-diagonal elements show where the classifier confused classes.</p>
+                    </div>
+                    <div class="plot-image-wrapper">
+                        <img src="/static/images/confusion_matrix.png" alt="Confusion Matrix" class="plot-img" onerror="this.src='https://placehold.co/600x500/181824/ffffff?text=Matrix+Loading...';">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="roc-curves">
+                <div class="plot-container">
+                    <div class="plot-description">
+                        <h3>ROC Curves</h3>
+                        <p>The Receiver Operating Characteristic (ROC) curve evaluates class-specific performance. An Area Under the Curve (AUC) of 1.0 represents a perfect classifier, while 0.5 indicates random guessing. Our tuned model achieves strong performance across classes.</p>
+                    </div>
+                    <div class="plot-image-wrapper">
+                        <img src="/static/images/roc_curve.png" alt="ROC Curve" class="plot-img" onerror="this.src='https://placehold.co/600x500/181824/ffffff?text=ROC+Loading...';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 DELVANTE. Advanced NLP Sentiment Analysis Dashboard.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

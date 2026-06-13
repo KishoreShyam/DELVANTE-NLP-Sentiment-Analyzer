@@ -1,0 +1,51 @@
+{
+    "best_params": {
+        "clf__C": 1.0,
+        "clf__class_weight": "balanced",
+        "tfidf__max_df": 0.9,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+            1,
+            2
+        ]
+    },
+    "accuracy": 0.6522522522522523,
+    "classification_report": {
+        "Negative": {
+            "precision": 0.8041639557579701,
+            "recall": 0.7274867569158329,
+            "f1-score": 0.7639060568603214,
+            "support": 1699.0
+        },
+        "Neutral": {
+            "precision": 0.44397163120567373,
+            "recall": 0.49761526232114467,
+            "f1-score": 0.46926536731634183,
+            "support": 629.0
+        },
+        "Positive": {
+            "precision": 0.4896810506566604,
+            "recall": 0.5838926174496645,
+            "f1-score": 0.5326530612244897,
+            "support": 447.0
+        },
+        "accuracy": 0.6522522522522523,
+        "macro avg": {
+            "precision": 0.5792722125401014,
+            "recall": 0.6029982122288806,
+            "f1-score": 0.5886081618003843,
+            "support": 2775.0
+        },
+        "weighted avg": {
+            "precision": 0.6718631158575449,
+            "recall": 0.6522522522522523,
+            "f1-score": 0.6598703513567611,
+            "support": 2775.0
+        }
+    },
+    "class_distribution": {
+        "Negative": 8493,
+        "Neutral": 3142,
+        "Positive": 2236
+    }
+}
